@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ديمو موقع</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>*{font-family:'Cairo',sans-serif}.wa{background:#25D366;transition:.2s}.wa:hover{background:#1ebe5a;transform:translateY(-2px)}</style>
+</head>
+<body class="bg-white text-[#3a3a3a] antialiased">
+<header class="border-b border-gray-100">
+  <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between">
+    <div id="name" class="text-xl font-extrabold text-[#416ee0]"></div>
+    <a id="wa1" target="_blank" class="wa text-white text-sm font-bold px-4 py-2 rounded-full">واتساب</a>
+  </div>
+</header>
+<section class="max-w-5xl mx-auto px-5 pt-14 pb-12 text-center">
+  <div class="inline-block bg-yellow-50 text-yellow-700 text-sm font-bold px-4 py-1 rounded-full mb-5">★ <span id="rating"></span> على خرائط جوجل (<span id="reviews"></span> تقييم)</div>
+  <h1 class="text-3xl sm:text-5xl font-extrabold leading-[1.4]">تشطيب بيتك مع <span id="name2" class="text-[#416ee0]"></span><br>بإيد ناس بتفهم</h1>
+  <p class="mt-5 text-gray-500 text-lg max-w-2xl mx-auto">بنشطّب الشقق والفلل في <span id="area" class="font-bold text-[#3a3a3a]"></span>، من الاستلام لحد المفتاح. ابعت لنا على واتساب ونحجزلك معاينة.</p>
+  <a id="wa2" target="_blank" class="wa inline-block mt-8 text-white text-lg font-bold px-9 py-4 rounded-full shadow-lg">احجز معاينة على واتساب</a>
+</section>
+<section class="bg-gray-50 py-14">
+  <div class="max-w-5xl mx-auto px-5 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+    <div class="bg-white rounded-2xl p-7 border border-gray-100"><h3 class="text-lg font-bold mb-2">تشطيب كامل</h3><p class="text-gray-500 text-sm">أرضيات وبياض ودهانات وكهرباء وسباكة في مكان واحد.</p></div>
+    <div class="bg-white rounded-2xl p-7 border border-gray-100"><h3 class="text-lg font-bold mb-2">معاينة بدون التزام</h3><p class="text-gray-500 text-sm">نجيلك الموقع ونديك تصور وسعر واضح قبل أي قرار.</p></div>
+    <div class="bg-white rounded-2xl p-7 border border-gray-100"><h3 class="text-lg font-bold mb-2">تقييمات حقيقية</h3><p class="text-gray-500 text-sm">عملاءنا بيشهدوا لينا على خرائط جوجل.</p></div>
+  </div>
+</section>
+<section class="max-w-5xl mx-auto px-5 py-14 text-center">
+  <h2 class="text-2xl font-extrabold mb-4">كلمنا دلوقتي</h2>
+  <a id="wa3" target="_blank" class="wa inline-block text-white text-lg font-bold px-9 py-4 rounded-full">ابعتلنا على واتساب</a>
+  <p id="phone" class="mt-4 text-gray-500" dir="ltr"></p>
+</section>
+<footer class="bg-[#3a3a3a] text-gray-300 text-center text-xs py-6">نسخة ديمو مصممة بواسطة أساس</footer>
+<script>
+const D={
+ pyramids:{n:"Pyramids للتشطيبات العامة والديكور",a:"الشيخ زايد و٦ أكتوبر",r:"5.0",v:24,p:"201115111508",s:"011 15111508"},
+ home:{n:"هوم ديزاين للتشطيبات",a:"٦ أكتوبر",r:"4.9",v:14,p:"201092991763",s:"010 92991763"},
+ happy:{n:"هابي هوم للإنشاءات والتشطيبات",a:"٦ أكتوبر",r:"5.0",v:11,p:"201555515959",s:"015 55515959"}
+};
+const c=D[new URLSearchParams(location.search).get("c")]||D.pyramids;
+document.title=c.n;
+for(const id of["name","name2"])document.getElementById(id).textContent=c.n;
+document.getElementById("area").textContent=c.a;
+document.getElementById("rating").textContent=c.r;
+document.getElementById("reviews").textContent=c.v;
+document.getElementById("phone").textContent=c.s;
+const link="https://wa.me/"+c.p+"?text="+encodeURIComponent("السلام عليكم، عايز أحجز معاينة");
+for(const id of["wa1","wa2","wa3"])document.getElementById(id).href=link;
+</script>
+</body></html>
